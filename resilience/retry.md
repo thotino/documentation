@@ -10,6 +10,7 @@ Lorsqu'un échec est détecté, le client peut adopter l'une des stratégies sui
 
 * Retry after delay (réessayer après un délai): idéal pour les problèmes de connectivité ou de surcharge, en espaçant les tentatives (de manière incrémentale ou exponentielle), pour éviter de surcharger davantage le service.
 ### Jitters
+<!-- TODO: complete with the jitters documentation -->
 ## Points clés à considérer lors de l'implémentation
 * Ajuster le nombre de tentatives et les délais selon les exigences métier
 * Idempotence: s'assurer que l'opération peut être exécutée pusieurs fois sans effets secondaires indésirables. Par défaut, ce pattern s'applique uniquement sur les méthodes idempotentes (GET, PUT, PATCH, DELETE). Les codes HTTP 408 (request timeout), 429 (too many requests), 502 (Bad Gateway), 503 (Service unavailable) et 504 (Gateway timeout) justifient un retry. 
