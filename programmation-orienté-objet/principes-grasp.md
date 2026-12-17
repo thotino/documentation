@@ -138,7 +138,7 @@ class TransferService {
 ```
 
 ### Forte cohésion
-Une classe doit faire une chose, et la faire correctement. Une classe fortement cohésive possède un objectif clair et des responsabilités qui contribuent toutes à cet objectif. Une classe qui fait trp de choses est difficile à maintenir, à tester et à faire évoluer.
+Une classe doit faire une chose, et la faire correctement. Une classe fortement cohésive possède un objectif clair et des responsabilités qui contribuent toutes à cet objectif. Une classe qui fait trop de choses est difficile à maintenir, à tester et à faire évoluer.
 
 Exemple d'une app bancaire avec gestion des comptes, virements, calculs de frais, notifications et sauvegardes en BDD:
 ```ts
@@ -291,12 +291,11 @@ paypalPaymentService.execute(150);
 ``` 
 
 ### Fabrication pure
-
 On parle de fabrication pure quand une classe est créée uniquement pour répondre à un besoin de conception logicielle; cette classe n'existe pas directement dans le domaine métier mais elle permet de préserver la cohésion et de réduire le couplage.
 
-Lorsqu'aucune classe métier n'est adaptée à une responsabiité technique, créer une classe spécialisée.
+Lorsqu'aucune classe métier n'est adaptée à une responsabilité technique, créer une classe spécialisée.
 
-Exemple d'une app bancaire qui doit enregistrer es comptes dans une BDD.
+Exemple d'une app bancaire qui doit enregistrer les comptes dans une BDD.
 ```ts
 class BankAccount {
   constructor(
@@ -328,11 +327,11 @@ repository.save(account);
 ```
 
 ### Indirection
-L'indirection consiste à introduire une classe intermédiaire entre deux classes qui seraient autrement directement dépendantes. Cette classe intermédiaire joue aors un rôe de médiateur. L'objectif étant de réduire le couplage entre les deux classes initiales.
+L'indirection consiste à introduire une classe intermédiaire entre deux classes qui seraient autrement directement dépendantes. Cette classe intermédiaire joue alors un rôle de médiateur. L'objectif étant de réduire le couplage entre les deux classes initiales.
 
 Introduire un intermédiaire lorsqu'une dépendance directe devient probématique.
 
-Exemple d'une plateforme finctech qui utilise une API externe pour récupérer les taux de change.
+Exemple d'une plateforme fintech qui utilise une API externe pour récupérer les taux de change.
 ```ts
 interface ExchangeRateProvider {
   getRate(from: string, to: string): number;

@@ -32,7 +32,7 @@ Une classe manipule directement les données internes d'une autre, ce qui viole 
 Chaque classe ne doit avoir qu'une seule raison de changer. Si une classe porte trop de responsabilités, elle devient difficile à tester, à comprendre et à faire évoluer.
 
 ## Composition plutôt qu'héritage
-L'un des pièges de la conception orientée objet est de d'abuser de l'héritage. Pourtant, l'héritage crée un couplage fort et rigide. L'héritage reste pertinent lorsque la relation "est-un" est naturelle, stable et conforme au principe de Liskov.
+L'un des pièges de la conception orientée objet est de d'abuser de l'héritage. Pourtant, l'héritage crée un couplage fort et rigide. L'héritage reste pertinent lorsque la relation "est-un" (d'identité) est naturelle, stable et conforme au principe de Liskov.
 La composition est plus souple: les capacités se combinent librement et peuvent changer pendant l'exécution. La composition rend la conception plus flexible.
 
 Sources:

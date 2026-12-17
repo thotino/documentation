@@ -24,14 +24,14 @@ Aucun client ne devrait être forcé de dépendre de méthodes qu'il n'utilise p
 Il vaut mieux plusieurs petites interfaces spécialisés qu'une grosse interface généraliste. Dans un code, une interface obèse force toutes les classes qui l'implémentent à fournir des méthodes dont elles n'ont pas besoin. Cela crée 2 problèmes:
 * les classes sont polluées par des méthodes vides
 * le couplage coûteux et inutile: en cas de changement de l'interface (ajout d'une nouvelle méthode publique), toutes les classes doivent être modifiés, même celles qui n'ont rien à voir avec cette nouvelle méthode.
-Préferer plusieurs petites interfaces à une grosse interface monolithique rend le code plus flexible et plus facile à maintenir.
+Préférer plusieurs petites interfaces à une grosse interface monolithique rend le code plus flexible et plus facile à maintenir.
 
 ## Dependency inversion principle 
 Ce principe de conception stipule que les modules de haut niveau ne doivent pas dépendre des modules de bas niveau. Ces deux modules doivent dépendre d'abstractions.
 Au lieu qu'une classe dépende d'une implémentation concrète, elle devrait dépendre d'une interface ou d'une classe abstraite. On peut ainsi changer d'implémentation sans modifier le code client qui l'utilise.
 C'est un principe très utilisé en clean architecture.
 
-Sans inversion de dépendances, les modules de haut niveau (la logique applicative) dépendent des modules de bas niveau (la BDD, les api externes). Cela pose 2 problèmes: 
+Sans inversion de dépendances, les modules de haut niveau (la logique applicative) dépendent des modules de bas niveau (la BDD, les apis externes). Cela pose 2 problèmes: 
 * le couplage fort entre le code métier et le code infrastructurelle (ex.: la BDD) => le code métier est impossible à tester sans la BDD
 * les modules de bas niveau sont assez volatils; si on change de BDD, on est obligé de modifier la logique métier
 
